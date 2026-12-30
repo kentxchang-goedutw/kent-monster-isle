@@ -1,0 +1,14 @@
+{
+  // 網站名稱，會變成網址的開頭：https://monster-isle.您的帳號.workers.dev
+  "name": "monster-isle",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // 網頁檔案由 Cloudflare 直接提供，不計入每日次數
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  // 全校的資料放在一個 SQLite Durable Object，免費方案可以使用
+  "durable_objects": { "bindings": [{ "name": "SCHOOL", "class_name": "School" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["School"] }],
+  "observability": { "enabled": false }
+}

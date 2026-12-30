@@ -1,0 +1,48 @@
+/* 背景音樂：曲子都是自己寫的，用程式即時演奏，不用下載聲音檔，也沒有版權問題。
+   每一小節 8 格，- 是延長、. 是休息。c 和弦（一小節一個）、a 和 b 是兩段旋律、w 旋律音色、bs 低音、ar 伴奏、dr 鼓 */
+const MUS={
+map:{n:'大地圖',t:108,w:'flute',c:'C G Am Em F C F G',a:'e5 - g5 - e5 d5 c5 - | d5 - g4 - b4 - d5 - | c5 - e5 - c5 b4 a4 - | b4 - g4 - e4 - g4 - | a4 - c5 - f5 e5 d5 c5 | e5 - - c5 g4 - c5 - | a4 - c5 d5 - c5 a4 - | b4 - d5 - g5 - - -',b:'g5 - e5 c5 - e5 g5 - | b5 - a5 g5 - d5 - - | a5 - g5 e5 - c5 e5 - | g5 - e5 - b4 - - - | f5 - a5 - g5 f5 e5 f5 | e5 - c5 - g5 - - - | a5 - f5 - d5 - f5 a5 | g5 - f5 - d5 - - -',bs:'x...x.x.',ar:'.x.x.x.x',dr:'k.h.s.h.'},
+home:{n:'我的小島',t:76,w:'bell',c:'F Dm Bb C F Dm Gm C',a:'a4 - c5 - f5 - - - | d5 - - - a4 - - - | a#4 - d5 - f5 - d5 - | c5 - - - g4 - - - | a4 - c5 - f5 - g5 - | a5 - f5 - d5 - - - | a#4 - d5 - g5 - f5 - | e5 - - - c5 - - -',b:'c5 - f5 - a5 - g5 - | f5 - - - d5 - - - | d5 - f5 - a#5 - a5 - | g5 - - - e5 - - - | f5 - e5 - c5 - a4 - | d5 - - - f5 - - - | g5 - d5 - a#4 - d5 - | c5 - - - - - - -',bs:'x.......',ar:'x.x.x.x.',dr:''},
+menu:{n:'選題目和圖鑑',t:98,w:'bell',c:'C Am Dm G C Am F G',a:'g4 - c5 - e5 - . . | c5 - a4 - e5 - . . | f5 - d5 - a4 - . . | b4 - d5 - g4 - . . | g4 - c5 - e5 - g5 - | a5 - e5 - c5 - . . | f5 - e5 - c5 - a4 - | b4 - - - d5 - . .',b:'e5 - g5 - c5 - . . | e5 - a5 - c5 - . . | d5 - f5 - a5 - . . | g5 - d5 - b4 - . . | c5 - e5 - g5 - e5 - | c5 - a4 - e5 - . . | a4 - c5 - f5 - e5 - | d5 - - - g4 - . .',bs:'x...x...',ar:'..x...x.',dr:'....h...'},
+quiz:{n:'各地區練習',t:96,w:'pluck',c:'G C G D Em C Am D',a:'g4 . b4 . d5 . b4 . | c5 . e5 . d5 c5 . . | b4 . d5 . g5 . d5 . | a4 . d5 . f#5 . . . | e5 . g5 . e5 . b4 . | c5 . e5 . g5 . e5 . | a4 . c5 . e5 . c5 . | d5 . f#5 . a5 . . .',b:'d5 . . b4 d5 . g5 . | e5 . . c5 e5 . . . | d5 . . b4 g4 . b4 . | a4 . . d5 a4 . . . | g5 . . e5 b4 . e5 . | g5 . . e5 c5 . . . | e5 . . c5 a4 . c5 . | d5 . . a4 d5 . . .',bs:'x..x..x.',ar:'..x..x..',dr:'k...h...'},
+task:{n:'老師的任務',t:112,w:'brass',c:'Bb F Gm Eb Bb F Eb F',a:'a#4 - a#4 d5 f5 - d5 - | c5 - c5 a4 f4 - - - | d5 - d5 g5 a#5 - g5 - | d#5 - g5 - d#5 - - - | f5 - d5 - a#4 d5 f5 - | a5 - f5 - c5 - - - | d#5 - d5 - c5 - a#4 - | c5 - - - f5 - - -',b:'f5 - f5 f5 d5 - a#4 - | c5 - f5 - a5 - - - | g5 - g5 a#5 g5 - d5 - | d#5 - f5 - g5 - - - | f5 - d5 f5 a#5 - f5 - | c5 - a4 c5 f5 - - - | g5 - f5 - d#5 - c5 - | f4 - a4 - c5 - - -',bs:'x...x...',ar:'..x...x.',dr:'k.hss.h.'},
+review:{n:'複習和找回怪獸',t:84,w:'flute',c:'Am F C G Am F G C',a:'e5 - - c5 a4 - - - | f5 - - c5 a4 - - - | g5 - e5 - c5 - - - | d5 - b4 - g4 - - - | a4 - c5 - e5 - a5 - | f5 - - e5 c5 - - - | b4 - d5 - g5 - f5 - | e5 - - - - - . .',b:'c5 - - e5 a5 - - - | a5 - - f5 c5 - - - | e5 - g5 - e5 - - - | b4 - d5 - g5 - - - | c5 - b4 - a4 - e5 - | a4 - c5 - f5 - - - | d5 - g5 - b4 - d5 - | c5 - - - - - . .',bs:'x.......',ar:'x.x.x.x.',dr:''},
+brush:{n:'刷題',t:134,w:'chip',c:'Am F C G Am F G Am',a:'a4 . c5 e5 . d5 c5 . | a4 . c5 f5 . e5 c5 . | g4 . c5 e5 . g5 e5 . | d5 . b4 g4 . b4 d5 . | e5 . a5 e5 . c5 d5 e5 | f5 . e5 c5 . a4 c5 . | b4 . d5 g5 . f5 d5 . | a4 - - . e5 . a5 .',b:'a5 . a5 g5 . e5 . . | f5 . f5 e5 . c5 . . | e5 . e5 d5 . c5 g4 . | b4 . d5 . g5 - - . | a5 . g5 a5 . e5 c5 . | f5 . e5 f5 . a5 f5 . | g5 . f5 d5 . b4 d5 . | c5 . b4 . a4 - - .',bs:'x.xxx.x.',ar:'.x.x.x.x',dr:'k.hsk.sh'},
+tower:{n:'知識塔',t:120,w:'pluck',c:'C Dm Em F G Am F G',a:'c4 e4 g4 c5 - g4 e4 . | d4 f4 a4 d5 - a4 f4 . | e4 g4 b4 e5 - b4 g4 . | f4 a4 c5 f5 - c5 a4 . | g4 b4 d5 g5 - d5 b4 . | a4 c5 e5 a5 - e5 c5 . | f5 - e5 d5 c5 - a4 . | g4 a4 b4 d5 g5 - - .',b:'g5 - e5 - c5 e5 g5 . | a5 - f5 - d5 f5 a5 . | b5 - g5 - e5 g5 b5 . | c6 - a5 - f5 a5 c6 . | b5 - g5 - d5 g5 b5 . | c6 - a5 - e5 a5 c6 . | a5 g5 f5 e5 d5 - c5 . | b4 d5 g5 b5 d6 - - .',bs:'x.x.x.x.',ar:'..x...x.',dr:'k.h.k.sh'},
+boss:{n:'迷霧山谷',t:124,w:'dark',c:'Dm Dm Bb A Dm Gm A A',a:'d5 - - a4 - - d5 e5 | f5 - e5 - d5 - - - | d5 - - a#4 - - f5 - | e5 - c#5 - a4 - - - | d5 - - a5 - - g5 f5 | g5 - f5 - d5 - a#4 - | a4 - c#5 - e5 - g5 - | f5 e5 - c#5 - - . .',b:'a5 - - f5 - - d5 - | a5 - g#5 - a5 - - - | a#5 - - f5 - - d5 - | c#5 - e5 - a5 - - - | f5 - e5 - d5 - a4 - | a#4 - d5 - g5 - - - | e5 - g5 - e5 - c#5 - | a4 - - - - - . .',bs:'xxxxxxxx',ar:'x..x..x.',dr:'k..kh.s.'},
+wait:{n:'鬥場等待開戰',t:92,w:'dark',c:'Am Am F E',a:'a4 - - - . . e5 - | d#5 - - - . . . . | c5 - - - . . f5 - | e5 - - - g#4 - - -',b:'e5 - - - . . a4 - | b4 - - - . . . . | a4 - - - . . c5 - | b4 - - - . . . .',bs:'xx..xx..',ar:'',dr:'kk..kk.h'},
+fight:{n:'怪獸大戰',t:156,w:'lead',c:'Cm Cm Ab Bb Cm Fm G G',a:'c5 . c5 . d#5 . d5 c5 | g4 - - - . g4 g#4 b4 | c5 . d#5 . g#5 . g5 . | f5 - d5 - a#4 - - - | c5 . c5 . d#5 . f5 . | g#5 - g5 f5 - d#5 c5 . | d5 - f5 - g5 - f5 - | b4 - d5 - g5 - - -',b:'g5 - - d#5 - - c5 . | g5 - f#5 - g5 - - . | g#5 - - g5 - - d#5 . | f5 - d5 - f5 - a#5 - | c6 - - g5 - - d#5 . | g#5 g5 f5 d#5 c5 - g#4 . | b4 d5 f5 g5 b5 - g5 - | f5 - d5 - b4 - g4 -',bs:'xxxxxxxx',ar:'x.xx.xx.',dr:'k.skk.sk'},
+win:{n:'完成',t:118,w:'brass',c:'C F G C Am F G C',a:'g4 c5 e5 g5 - e5 g5 - | a5 - f5 - c5 - - - | b4 d5 g5 b5 - g5 d5 - | c5 - e5 - g5 - - - | a4 c5 e5 a5 - e5 c5 - | f5 - e5 - d5 - c5 - | b4 - d5 - g5 - f5 - | e5 - c5 - c5 - . .',b:'e5 - g5 - c6 - g5 - | a5 - - - f5 - - - | g5 - b5 - d5 - g5 - | e5 - - - c5 - - - | e5 - a5 - c5 - e5 - | f5 - a5 - f5 - - - | d5 - g5 - b4 - d5 - | c5 - - - - - . .',bs:'x...x.x.',ar:'.x.x.x.x',dr:'k.h.s.hh'}};
+const MUS_PC={c:0,'c#':1,d:2,'d#':3,e:4,f:5,'f#':6,g:7,'g#':8,a:9,'a#':10,b:11},musHz=m=>440*2**((m-69)/12),
+ musM=n=>MUS_PC[n.slice(0,-1)]+12*(+n.slice(-1)+1),musC=c=>{let r=MUS_PC[c[0].toLowerCase()];if(c[1]=='b')r--;const m=c.endsWith('m');return[(r+12)%12,m]};
+/* 把旋律文字變成 [第幾格, 音高, 幾格長] */
+const musLine=s=>{const o=[];s.split('|').flatMap(b=>b.trim().split(/\s+/)).forEach((x,i)=>{if(x=='-'){if(o.length)o.at(-1)[2]++}else if(x!='.')o.push([i,musM(x),1])});return o};
+/* 音色：[波形, 起音, 尾音是否隨時間變小, 音量, 濾波] */
+const MUSW={flute:['triangle',.03,0,.17,2600],bell:['sine',.005,1,.2,6000],pluck:['triangle',.005,1,.2,4000],brass:['sawtooth',.025,0,.065,1700],chip:['square',.006,0,.055,2600],dark:['sawtooth',.04,0,.075,1100],lead:['sawtooth',.012,0,.075,2400]};
+let musNz=null;
+function musTone(C,out,f,t,l,[w,at,dec,v,cut]){const o=C.createOscillator(),g=C.createGain(),k=C.createBiquadFilter();o.type=w;o.frequency.value=f;k.type='lowpass';k.frequency.value=cut;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+at);if(dec)g.gain.exponentialRampToValueAtTime(.001,t+Math.max(l,.45));else{g.gain.setValueAtTime(v,t+Math.max(at,l-.05));g.gain.linearRampToValueAtTime(0,t+l+.03)}o.connect(k).connect(g).connect(out);o.start(t);o.stop(t+Math.max(l,dec?.45:0)+.06)}
+function musDrum(C,out,k,t){const g=C.createGain();if(k=='k'){const o=C.createOscillator();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);g.gain.setValueAtTime(.32,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(out);o.start(t);o.stop(t+.18);return}
+ if(!musNz||musNz.sampleRate!=C.sampleRate){musNz=C.createBuffer(1,C.sampleRate*.2,C.sampleRate);const d=musNz.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ const s=C.createBufferSource(),f=C.createBiquadFilter(),h=k=='h',l=h?.045:.13;s.buffer=musNz;f.type='highpass';f.frequency.value=h?6500:1700;g.gain.setValueAtTime(h?.05:.12,t);g.gain.exponentialRampToValueAtTime(.001,t+l);s.connect(f).connect(g).connect(out);s.start(t);s.stop(t+l+.02)}
+/* 演奏一格。順序是 A、B、A、只有伴奏，聽久了比較不膩。up 升幾個半音 */
+function musStep(C,out,M,i,t,d,up=0){const L=M.P||(M.P={a:musLine(M.a),b:musLine(M.b),c:M.c.split(' ').map(musC)}),n=L.c.length*8,s=i%n,part=['a','b','a',''][Math.floor(i/n)%4],[r,mi]=L.c[s>>3],q=s%8;
+ for(const[x,m,l]of L[part]||[])if(x==s)musTone(C,out,musHz(m+up),t,l*d*.95,MUSW[M.w]);
+ if(M.bs[q]=='x')musTone(C,out,musHz((r>7?36:48)+r+up+(q==6&&M.bs!='xxxxxxxx'?7:0)),t,d*(M.bs[q+1]=='.'?1.7:.8),['triangle',.01,0,.24,700]);
+ if(M.ar[q]=='x')musTone(C,out,musHz((r>7?48:60)+r+up+[0,mi?3:4,7,12][(q>>1)%4]),t,d*.7,['triangle',.006,1,.055,2600]);
+ if('khs'.includes(M.dr[q]||' '))musDrum(C,out,M.dr[q],t)}
+/* 現在該放哪一首 */
+const musNow=()=>{if(!S?.nick||LK||document.body.classList.contains('out'))return '';
+ if(AR){const v=AR.v;return v?.st=='on'?(v.end-Date.now()-AR.off<30000?'fight+':'fight'):v?.st=='end'?'win':'wait'}
+ if(TW)return 'tower';if(G)return G.brush?'brush':G.boss?'boss':G.task?'task':G.hold?'quiz':'review';
+ if($('#main .win'))return 'win';return tab=='map'?'map':tab=='home'?'home':'menu'};
+/* 0 關、1 小聲、2 一般 */
+const musVol=()=>{try{const v=localStorage.getItem('mi-mus');return v==null?2:+v}catch(e){return 2}},musL=()=>['關','小聲','一般'][musVol()],musNext=()=>{try{localStorage.setItem('mi-mus',(musVol()+2)%3)}catch(e){}};
+let musG=null,musOn='',musI=0,musT=0;
+function musTick(){if(!AC)return;const on=sndOn()&&musVol()&&!document.hidden&&AC.state=='running',k=on?musNow():'',now=AC.currentTime;
+ if(k!=musOn){const fast=k.replace('+','')==musOn.replace('+','')&&k;if(!fast){if(musG){const g=musG;g.gain.cancelScheduledValues(now);g.gain.setTargetAtTime(0,now,.12);setTimeout(()=>g.disconnect(),900);musG=null}musI=0;musT=now+(musOn?.45:.1)}musOn=k}
+ if(!k)return;if(!musG){musG=AC.createGain();musG.gain.value=0;musG.connect(AC.destination)}
+ /* 唸題目時先變小聲 */
+ const say=canSay&&speechSynthesis.speaking,ask=G||TW;musG.gain.setTargetAtTime((musVol()==1?.18:.4)*(say?.2:ask?.75:1),now,.15);
+ const hot=k.endsWith('+'),M=MUS[k.replace('+','')],d=30/(M.t*(hot?1.18:1));if(musT<now)musT=now+.05;while(musT<now+.55){musStep(AC,musG,M,musI++,musT,d,hot?2:0);musT+=d}}
+setInterval(musTick,120);
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend?.();else if(sndOn())AC.resume?.()});
