@@ -30,12 +30,18 @@
 ![大地圖、我的小島、怪獸圖鑑和刷題畫面](浮動介面預覽.png)
 
 ## 影片
-點連結下載後播放，影片都有字幕。部分畫面是較早的版本。
-- [宣傳動畫（1 分鐘）](https://github.com/kentxchang-goedutw/kent-monster-isle/releases/download/v2.8.1/monster-isle-promo.mp4)
-- [學生玩法示範（1 分 41 秒）](https://github.com/kentxchang-goedutw/kent-monster-isle/releases/download/v2.8.1/monster-isle-student-demo.mp4)
-- [教師後台說明（2 分 23 秒）](https://github.com/kentxchang-goedutw/kent-monster-isle/releases/download/v2.8.1/monster-isle-teacher-guide.mp4)
+點圖片就能在 YouTube 觀看。部分影片是較早版本的畫面。
+
+| | |
+| :---: | :---: |
+| [![從下載到開始玩](https://i.ytimg.com/vi/61OWiPUCWMM/mqdefault.jpg)](https://youtu.be/61OWiPUCWMM)<br>**[從下載到開始玩](https://youtu.be/61OWiPUCWMM)**<br>下載、部署，再介紹學生和老師功能 | [![宣傳動畫](https://i.ytimg.com/vi/P-EwZ3ZucRc/mqdefault.jpg)](https://youtu.be/P-EwZ3ZucRc)<br>**[宣傳動畫](https://youtu.be/P-EwZ3ZucRc)**<br>1 分鐘認識剛好怪獸島 |
+| [![玩法示範](https://i.ytimg.com/vi/R_7f9UNqOmk/mqdefault.jpg)](https://youtu.be/R_7f9UNqOmk)<br>**[玩法示範](https://youtu.be/R_7f9UNqOmk)**<br>學生怎麼玩 | [![教師後台說明](https://i.ytimg.com/vi/RlK4VmEQdPY/mqdefault.jpg)](https://youtu.be/RlK4VmEQdPY)<br>**[教師後台說明](https://youtu.be/RlK4VmEQdPY)**<br>老師怎麼用 |
+
+也可以下載影片檔：[宣傳動畫](https://github.com/kentxchang-goedutw/kent-monster-isle/releases/download/v2.8.1/monster-isle-promo.mp4)、[玩法示範](https://github.com/kentxchang-goedutw/kent-monster-isle/releases/download/v2.8.1/monster-isle-student-demo.mp4)、[教師後台說明](https://github.com/kentxchang-goedutw/kent-monster-isle/releases/download/v2.8.1/monster-isle-teacher-guide.mp4)。
 
 ## 開始使用
+可以邊看[教學影片](https://youtu.be/61OWiPUCWMM)邊做。
+
 需要：能上網的電腦、[Node.js LTS](https://nodejs.org)、免費的 [Cloudflare](https://dash.cloudflare.com/sign-up) 帳號。
 
 1. 到 [Releases](https://github.com/kentxchang-goedutw/kent-monster-isle/releases/latest) 下載 `monster-isle-site-` 開頭的 zip 並解壓縮。不要下載「Source code」。
