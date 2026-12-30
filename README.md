@@ -8,6 +8,7 @@
 點連結下載後播放，影片都有字幕。
 - [宣傳動畫（1 分鐘）](https://github.com/kentxchang-goedutw/kent-monster-isle/releases/download/v2.8.1/monster-isle-promo.mp4)
 - [學生玩法示範（1 分 41 秒）](https://github.com/kentxchang-goedutw/kent-monster-isle/releases/download/v2.8.1/monster-isle-student-demo.mp4)
+- [教師後台說明（2 分 23 秒）](https://github.com/kentxchang-goedutw/kent-monster-isle/releases/download/v2.8.1/monster-isle-teacher-guide.mp4)
 
 ## 主要功能
 **學生**
