@@ -419,3 +419,26 @@ body.out #login{background:#8fd8ee url("data:image/svg+xml,%3Csvg xmlns='http://
 .bdgs{grid-template-columns:repeat(auto-fill,minmax(min(100%,272px),1fr))}
 @media(max-width:760px){.playing .opts:not(.tf):not(.pair){grid-template-columns:minmax(0,1fr);gap:12px}.playing .opts:not(.tf):not(.pair) button{min-height:62px}.dxh h2{flex:1 0 50%}.dxh .bar{order:3;flex:1 0 100%}.evo{width:30%}.rd .steps{right:31%}.rd .run{margin-left:-8px}}
 @media(max-width:760px){.tea #tm section{padding:16px 14px}.bkr>.row{flex:1 1 100%!important}.bkr>.row button{padding:6px 12px}}
+
+/* ---- 2.10.0：大地圖的海和天空 ---- */
+#mapin{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 50%,#3cbcc4,#1f9fa9 42%,#157f91)}#mapin>#world{position:relative}
+.lf{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}.lv{position:absolute;animation-duration:var(--d);animation-delay:var(--t);animation-iteration-count:infinite;animation-timing-function:linear;will-change:transform}
+#mapwrap .lf svg{display:block;width:100%;height:auto;min-width:0;min-height:0;max-height:none;margin:0;overflow:visible}
+.swim{animation-name:swim;animation-duration:calc(var(--d)*2)}.sea .swim{opacity:.94}@keyframes swim{0%{transform:none}47%{transform:translate(var(--x),var(--y))}50%{transform:translate(var(--x),var(--y)) scaleX(-1)}97%{transform:scaleX(-1)}100%{transform:none}}
+.sh,.ba{animation-timing-function:ease-in-out}.wob{animation:wob2 3.4s ease-in-out infinite}@keyframes wob2{50%{transform:translateY(7px) rotate(-3deg)}}
+.tail{transform-box:fill-box;transform-origin:0 50%;animation:tail .7s ease-in-out infinite alternate}@keyframes tail{from{transform:scaleX(.72)}to{transform:scaleX(1.1)}}
+.fins{animation:fins 1.6s ease-in-out infinite alternate;transform-origin:58px 42px}@keyframes fins{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.spout{transform-origin:62px 54px;animation:spout 6s ease-out infinite}@keyframes spout{0%,55%{transform:scaleY(0);opacity:0}66%,82%{transform:none;opacity:1}100%{transform:scaleY(.6);opacity:0}}
+.leap{animation-name:none}.arc{transform-origin:50% 190%;animation:arc var(--d) var(--t) linear infinite}@keyframes arc{0%,70%{transform:rotate(68deg);opacity:0}74%{opacity:1}94%{opacity:1}100%{transform:rotate(-68deg);opacity:0}}
+.spl{position:absolute;left:112%;top:120%;width:56px;height:20px;border-radius:50%;border:4px solid #fff;opacity:0;animation:spl var(--d) var(--t) linear infinite}.spl.s2{left:-62%;animation-name:spl2}@keyframes spl{0%,70%{transform:scale(.2);opacity:0}73%{opacity:.9}84%,100%{transform:scale(1.3);opacity:0}}@keyframes spl2{0%,3%{transform:scale(1.3);opacity:0}4%,95%{transform:scale(.2);opacity:0}96%{opacity:.9}100%{transform:scale(1);opacity:.5}}
+.wav{animation-name:wav;opacity:.4}@keyframes wav{0%,100%{transform:translateX(-16px);opacity:.12}50%{transform:translateX(16px);opacity:.6}}
+.fly{animation-name:fly}@keyframes fly{to{transform:translate(var(--x),var(--y))}}.fly span{position:absolute;filter:drop-shadow(0 60px 0 #0b3f4b2e)}.fly .bk{transform:scaleX(-1)}
+.wgl,.wgr{animation:flap .62s var(--f,0s) ease-in-out infinite alternate}.fly .wgl,.fly .wgr{transform-origin:50px 36px}.flut .wgl,.flut .wgr{animation-duration:.24s;animation-name:flap2;transform-origin:20px 18px}@keyframes flap{from{transform:scaleY(1.05)}to{transform:scaleY(.1)}}@keyframes flap2{to{transform:scaleX(.3)}}
+.cl0{opacity:.4}.flut{animation-name:flut}@keyframes flut{0%,100%{transform:none}20%{transform:translate(38px,-26px) rotate(12deg)}45%{transform:translate(86px,8px)}70%{transform:translate(40px,34px) rotate(-14deg)}}
+.smk{animation-name:smk}.smk i{display:block;width:22px;height:22px;border-radius:50%;background:#fff}@keyframes smk{0%{transform:scale(.4);opacity:0}15%{opacity:.75}100%{transform:translate(26px,-78px) scale(1.7);opacity:0}}
+.beam{animation-name:beam}.beam i{display:block;height:150px;margin-top:-10px;border-radius:50%;background:radial-gradient(#fff6b8,#ffe58a66 34%,#ffe58a00 68%)}@keyframes beam{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.95;transform:none}}
+.twk{animation-name:twk}@keyframes twk{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:rotate(40deg)}}.mst{animation-name:mst;opacity:.8}@keyframes mst{0%,100%{transform:translateX(-22px)}50%{transform:translateX(26px) translateY(6px)}}
+.fire{animation-name:flut}.fire i{display:block;width:12px;height:12px;border-radius:50%;background:#fff3a0;box-shadow:0 0 14px 5px #ffe066b0;animation:twk2 2.2s ease-in-out infinite}@keyframes twk2{50%{opacity:.25}}
+.star{animation-name:fstar}.star i{display:block;height:5px;border-radius:3px;background:linear-gradient(90deg,#fff,#fff0);transform:rotate(-32deg)}@keyframes fstar{0%,86%{transform:none;opacity:0}88%{opacity:1}97%,100%{transform:translate(-520px,320px);opacity:0}}
+.ngt.sky .cl0,.ngt .mst{opacity:.22}.lite .wav,.lite .cl0,.lite .mst{display:none}.lite .fly span{filter:none}
+body:has(dialog[open]) .lf *{animation-play-state:paused!important}
