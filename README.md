@@ -27,7 +27,7 @@
 - 批次建立帳號、查看 Cloudflare 免費額度用量、備份、還原和重置
 
 ## 開始使用
-1. 到 [Releases](https://github.com/kentxchang-goedutw/kent-monster-isle/releases/latest) 下載 `monster-isle-site-2.8.2.zip` 並解壓縮。
+1. 到 [Releases](https://github.com/kentxchang-goedutw/kent-monster-isle/releases/latest) 下載 `monster-isle-site-2.9.0.zip` 並解壓縮。
 2. 安裝 [Node.js LTS](https://nodejs.org)，並準備一個免費的 Cloudflare 帳號。
 3. Windows 執行 `部署_Windows.bat`，Mac 執行 `部署_Mac.command`。
 
