@@ -48,7 +48,7 @@ export function start(c,u,r){const st=u.st;if(st.run?.brush)finishB(c,u,st.run);
  else if(r.boss){boss=true;const G=R.GR,me=R.gradeOf(u.info.g),near=me<0?open:open.filter(b=>Math.abs(G.indexOf(b.g)-me)<=1);keys=shuf((near.length?near:open).flatMap(b=>pick(u,b,2)))}
  keys=keys.filter(k=>findQ(c,k)).slice(0,brush||r.bank||task?500:5);if(!keys.length)fail('目前沒有題目可以練習');
  const s=findQ(c,keys[0]).s;let m=st.partner,isNew=false;
- if(boss)m='特別1';else if(ask)m=ask;else if(brush)m=st.partner;else{const L=mons(c).filter(x=>x.s==s&&!own(st.mons,x.id));let n=L.find(x=>x.id==st.near[s]);if(!n&&L.length){const x=Math.random(),q=x<.08?3:x<.34?2:1,z=L.filter(y=>y.q==q);n=shuf(z.length?z:L)[0];st.near[s]=n.id}if(n){m=n.id;isNew=true}}
+ if(boss)m=mons(c).some(x=>x.id==r.m)?r.m:shuf(mons(c))[0].id;else if(ask)m=ask;else if(brush)m=st.partner;else{const L=mons(c).filter(x=>x.s==s&&!own(st.mons,x.id));let n=L.find(x=>x.id==st.near[s]);if(!n&&L.length){const x=Math.random(),q=x<.08?3:x<.34?2:1,z=L.filter(y=>y.q==q);n=shuf(z.length?z:L)[0];st.near[s]=n.id}if(n){m=n.id;isNew=true}}
  st.run={id:Date.now().toString(36),keys,i:res.length,res,m,isNew,boss,task,bank,...(rv?{rv:1}:{}),...(brush?{brush:1,base:keys.length,combo:0,best:0,fn:0,fk:0,got:0,lk:false,ms:[]}:{}),...(ask?{ask,old:!st.lost.includes(keys[0])}:{}),xp:0,lv:lvOf(st.xp).l,plv:mlv(st.mons[st.partner])};st.last=null;return view(c,u)}
 const st0=u=>u.st;
 /* 給學生看的題目，不含答案 */
