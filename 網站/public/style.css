@@ -161,7 +161,16 @@ hr{border:0;border-top:2px solid var(--soft);margin:22px 0}
 #ah{width:100%;max-width:460px;text-align:center;color:#fff}.hp{height:24px;border-radius:12px;background:#0005;overflow:hidden;margin:6px 0;border:3px solid #fff}.hp i{display:block;height:100%;background:var(--hot);transition:width .4s}
 .arr{justify-content:space-between;flex-wrap:nowrap}#at{font-size:30px;line-height:1}#at.hot{color:#fff;background:#c22f14;border-radius:10px;padding:4px 10px}
 .ar .hero{flex:1;width:min(100%,430px);display:flex;align-items:center;justify-content:center;min-height:0}.giant{width:100%;animation:hop 2.2s ease-in-out infinite;transform-origin:50% 100%}.giant svg{width:100%;max-height:52vh;display:block}
-.ouch{animation:ouch .45s}@keyframes ouch{20%{transform:translateX(-14px) rotate(-5deg);filter:brightness(1.7)}55%{transform:translateX(12px) rotate(4deg)}}
+.ouch{animation:ouch .5s!important}.ouch2{animation:ouch2 .6s!important}@keyframes ouch{20%{transform:translateX(-14px) rotate(-5deg);filter:brightness(1.7)}55%{transform:translateX(12px) rotate(4deg)}}
+@keyframes ouch2{0%,14%{transform:none;filter:none}22%{transform:translate(-22px,6px) rotate(-9deg) scale(1.08,.86);filter:brightness(2.2)}42%{transform:translate(20px,-8px) rotate(8deg) scale(.95,1.08);filter:brightness(1.25)}62%{transform:translate(-12px,2px) rotate(-5deg);filter:none}82%{transform:translate(6px,0) rotate(2deg)}}
+.hu,.hurt .fc{display:none}.hurt .hu{display:inline}#am,#vm{position:relative}.hfx{position:absolute;inset:0;pointer-events:none;z-index:2}.hx{position:absolute;width:0;height:0}.hx i,.hx b{position:absolute;opacity:0}.hx svg{width:100%;height:100%;display:block}
+.hx .shot{width:34px;height:34px;left:-17px;top:-17px;animation:hshot .16s linear var(--d)}.hx .boom{width:96px;height:96px;left:-48px;top:-48px;animation:hboom .5s cubic-bezier(.2,1.4,.5,1) calc(var(--d) + 90ms)}.hx.me .boom{width:170px;height:170px;left:-85px;top:-85px}.hx.me .shot{width:56px;height:56px;left:-28px;top:-28px}
+.hx .bit{width:13px;height:13px;left:-6px;top:-6px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #ff9d5c;animation:hbit .6s ease-out calc(var(--d) + 110ms)}
+.hx b{left:-70px;width:140px;top:-30px;text-align:center;font-size:22px;line-height:1.2;color:#fff;-webkit-text-stroke:6px #c22f14;paint-order:stroke fill;animation:hnum 1s ease-out calc(var(--d) + 120ms)}.hx.me b{font-size:34px}
+@keyframes hshot{0%{opacity:1;transform:translate(var(--sx),190px) scale(.6) rotate(0)}100%{opacity:1;transform:rotate(300deg)}}
+@keyframes hboom{0%{opacity:1;transform:scale(.2) rotate(-30deg)}45%{opacity:1;transform:scale(1.05) rotate(8deg)}100%{opacity:0;transform:scale(1.25) rotate(14deg)}}
+@keyframes hbit{0%{opacity:1;transform:rotate(var(--r)) translateX(20px)}100%{opacity:0;transform:rotate(var(--r)) translateX(105px) scale(.3)}}
+@keyframes hnum{0%{opacity:0;transform:translateY(20px) scale(.5)}20%{opacity:1;transform:translateY(-14px) scale(1.15)}65%{opacity:1;transform:translateY(-38px)}100%{opacity:0;transform:translateY(-64px)}}
 #ap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;width:100%;max-width:520px}#ap>div{position:relative;text-align:center;font-size:13px;line-height:1.2;border-radius:12px;padding:2px}#ap svg{width:min(100%,58px)}#ap small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ap b{position:absolute;right:0;top:0;background:var(--sun);border-radius:9px;padding:2px 7px;font-size:14px}#ap>span{grid-column:1/-1;text-align:center}.me1{background:#fff9}
 .cd{font-size:180px;text-align:center;color:var(--hot);line-height:1}.trio2 svg{width:96px;background:#fff0c2;border-radius:16px}.trio2 div{text-align:center}.trio2 small{display:block}
 .ar2{background:linear-gradient(#ffe9a0,#8fd8dc)}.ar2 .beat svg{transform:rotate(-14deg)}.win .prize{width:210px;border:4px solid var(--sun)}.win .prize svg{width:140px}
@@ -442,3 +451,8 @@ body.out #login{background:#8fd8ee url("data:image/svg+xml,%3Csvg xmlns='http://
 .star{animation-name:fstar}.star i{display:block;height:5px;border-radius:3px;background:linear-gradient(90deg,#fff,#fff0);transform:rotate(-32deg)}@keyframes fstar{0%,86%{transform:none;opacity:0}88%{opacity:1}97%,100%{transform:translate(-520px,320px);opacity:0}}
 .ngt.sky .cl0,.ngt .mst{opacity:.22}.lite .wav,.lite .cl0,.lite .mst{display:none}.lite .fly span{filter:none}
 body:has(dialog[open]) .lf *{animation-play-state:paused!important}
+
+/* 換夥伴 */
+.swp{position:absolute;left:-7px;bottom:-4px;width:28px;height:28px;border-radius:50%;background:#fff;color:#0f6f80;border:2px solid #0f6f80;display:grid;place-items:center;z-index:1}#ava .swp svg{width:18px;height:18px;margin:0}
+.setb.s5{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:560px){.setb.s5{grid-template-columns:repeat(3,minmax(0,1fr))}.swp{width:22px;height:22px}#ava .swp svg{width:14px;height:14px}}
+.pts .mon{position:relative;background:var(--soft)}

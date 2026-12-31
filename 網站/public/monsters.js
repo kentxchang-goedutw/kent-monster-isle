@@ -185,6 +185,13 @@ const MON=[];for(const s in ROWS)ROWS[s].split('\n').forEach((r,i)=>{const[n,b,t
 const HOW={星塵龍:'完成老師任務',忘忘:'全校趕走迷霧',生日糕:'練習滿 30 天',雪人阿福:'十二月答題',南瓜嘟:'十月答題',年獸寶:'一月下旬到二月中答題',畢業鶚:'六年級五、六月答題',全勤蜂:'練習滿 7 天',好學魂:'找回 20 隻迷路怪獸',校長獅:'集滿 50 種怪獸',曙光獸:'升到第 50 級',雷霆王:'升到第 75 級',島嶼守護神:'升到第 100 級'};
 let uid=0;
 /* f = 1 幼年 2 成長 3 完全體 */
+/* 鬥場的大怪獸被打中：星星飛過去、爆開、閃白、晃動、冒出分數。box 是放怪獸的格子，n 是這次答對幾題，mine 是自己打中的 */
+const HSTAR='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2l11 25 26-12-11 26 22 12-24 8 8 27-25-13-14 23-7-26-28 6 15-23L2 40l27-5L24 9l20 16Z" fill="#ffd34d" stroke="#f2543d" stroke-width="6" stroke-linejoin="round"/></svg>';
+function hitFx(box,n=1,mine=false){const g=box&&box.querySelector('.giant');if(!g)return;let w=box.querySelector('.hfx');if(!w){w=document.createElement('div');w.className='hfx';w.setAttribute('aria-hidden','true');box.append(w)}
+ g.classList.remove('ouch','ouch2');void g.offsetWidth;const c=mine||n>2?'ouch2':'ouch';g.classList.add(c,'hurt');clearTimeout(g.ht);g.ht=setTimeout(()=>g.classList.remove(c,'hurt'),mine?760:620);
+ const f=g.querySelector('.fc');if(f&&!g.querySelector('.hu'))f.insertAdjacentHTML('afterend','<g class="hu" fill="none" stroke="#1c2436" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M66-12L86 0L66 12M134-12L114 0L134 12"/><ellipse cx="100" cy="25" rx="9" ry="10" fill="#c23b4a" stroke-width="4"/></g>');
+ const k=Math.min(4,Math.max(1,n)),R=(a,b)=>a+Math.random()*(b-a);while(w.children.length>12)w.firstChild.remove();
+ for(let i=0;i<k;i++){const x=R(28,68),y=R(26,64),d=i*110,e=document.createElement('div');e.className='hx'+(mine&&!i?' me':'');e.style.cssText=`left:${x}%;top:${y}%;--d:${d}ms;--sx:${R(-160,160)|0}px`;e.innerHTML=`<i class="shot">${HSTAR}</i><i class="boom">${HSTAR}</i>${[0,1,2,3,4].map(j=>`<i class="bit" style="--r:${j*72+R(0,40)|0}deg"></i>`).join('')}${i?'':`<b>${n>1?`打中 ${n} 下`:'打中！'}</b>`}`;w.append(e);setTimeout(()=>e.remove(),1300+d)}}
 function drawMon(m,f=1,cls='m',attr=''){
  if(m.img)return `<svg class="${cls}" ${attr} viewBox="-6 -14 212 212" role="img" aria-label="${escH(m.n)}"><ellipse cx="100" cy="186" rx="${[0,42,54,64][f]}" ry="8" fill="#0b3f4b" opacity=".2"/><image href="${m.img}" x="${[0,34,18,2][f]}" y="${[0,58,28,0][f]}" width="${[0,132,164,196][f]}" height="${[0,128,158,188][f]}" preserveAspectRatio="xMidYMax meet"/></svg>`;
  const B=BODY[m.b],[c,d]=PAL[m.c],a=ACC[m.c],k='c'+uid++,s=[0,.72,.88,1][f],w=B.w;
@@ -195,7 +202,7 @@ function drawMon(m,f=1,cls='m',attr=''){
  <path d="${B.d}" fill="${c}"/><g clip-path="url(#${k})">${MARK[m.k](a)}<path d="M184 30C176 122 146 168 20 174V204H204V30Z" fill="${d}" opacity=".5"/><ellipse cx="${100-w*.5}" cy="${B.f-32}" rx="13" ry="7" transform="rotate(-34 ${100-w*.5} ${B.f-32})" fill="#fff" opacity=".6"/></g>
  ${['角','兔','貓','熊','刺','晶','鹿'].includes(m.t)?'':`<g transform="translate(0 ${B.t-54})">${TOP[m.t](c,d,a)}</g>`}
  ${f>1&&m.b!='星'?`<path d="M${108-w} 130Q${90-w} 136 ${88-w} 150M${92+w} 130Q${110+w} 136 ${112+w} 150" stroke="${c}" stroke-width="13" fill="none" stroke-linecap="round"/>`:''}
- <g transform="translate(0 ${B.f})" fill="${INK}">${EYE[m.e]}${MOUTH[m.m]}<g fill="#ff8d8d" opacity=".65"><circle cx="59" cy="17" r="6.5"/><circle cx="141" cy="17" r="6.5"/></g></g>
+ <g transform="translate(0 ${B.f})" fill="${INK}"><g class="fc">${EYE[m.e]}${MOUTH[m.m]}</g><g fill="#ff8d8d" opacity=".65"><circle cx="59" cy="17" r="6.5"/><circle cx="141" cy="17" r="6.5"/></g></g>
  ${f>2?`<g fill="#ffd34d"><path d="M26 34l4 10 10 4-10 4-4 10-4-10-10-4 10-4ZM176 22l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/></g>`:''}</g></svg>`}
 
 globalThis.MON_DATA=MON;
